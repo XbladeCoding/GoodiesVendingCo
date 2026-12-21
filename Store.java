@@ -1,3 +1,13 @@
+/**
+ * At this stage, your application should be able to have
+ * 1. A menu for the customer.
+ * 2. The customer selects the following products and your application should display information relevant to the purchase and the interaction with the shopper.
+ * 3. After the purchase is done, it prints messages related to what is updated in the background/backend. These are only messages and I am not expecting the updates to take place yet.
+ * Authors: Rohan B and Graydon R, as part of the Goodies Vending Co.
+ * Date of Completion: 12/20/2026
+ * Language: Java 21.0.13.1
+*/
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
