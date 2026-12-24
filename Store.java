@@ -1,12 +1,13 @@
 /**
- * At this stage, your application should be able to have
- * 1. A menu for the customer.
- * 2. The customer selects the following products and your application should display information relevant to the purchase and the interaction with the shopper.
- * 3. After the purchase is done, it prints messages related to what is updated in the background/backend. These are only messages and I am not expecting the updates to take place yet.
- * Authors: Rohan B and Graydon R, as part of the Goodies Vending Co.
- * Date of Completion: 12/20/2026
- * Language: Java 21.0.13.1
-*/
+ * Reading from the data file can be part of the Final Implementation. At this stage, it is more important that you implement the Business aspect of the application.
+ * a. Start your application by reading the raw data from the data.txt file to the content array.
+ * b. Display the raw data line by line.
+ * c. Display the content of the array in well-aligned rows and columns 
+ * d. Select the "Business" 
+ * e. Select the "Inventory" 
+ * 
+ * Author: Rohan B, Graydon R
+ */
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -21,6 +22,57 @@ public class Store {
     public Store(Customer guest, ArrayList<ItemList> inventory) {
         this.guest = guest;
         this.inventory = inventory;
+    }
+
+    public Item getItem(int categoryIndex, int itemIndex) {
+        if (categoryIndex < 1 || categoryIndex > inventory.size()) {
+            System.out.println("Invalid category index.");
+            return null;
+        }
+
+        ItemList itemList = inventory.get(categoryIndex - 1);
+
+        if (itemIndex < 1 || itemIndex > itemList.getItems().size()) {
+            System.out.println("Invalid item index.");
+            return null;
+        }
+
+        return itemList.getItems().get(itemIndex - 1);
+    }
+
+    public void restock(Scanner scanner) {
+        System.out.println();
+        viewInventory();
+        System.out.println();
+        System.out.print("Enter the category index and item index to restock (Example: 1,2): ");
+        String restockInput = scanner.next();
+        String[] restockParts = restockInput.split(",");
+        System.out.println(restockInput);
+        if (restockParts.length == 2) {
+            int categoryIndex = Integer.parseInt(restockParts[0].trim());
+            int itemIndex = Integer.parseInt(restockParts[1].trim());
+            System.out.println();
+            System.out.println("Enter the quantity to restock: ");
+            int quantity = scanner.nextInt();
+            if (categoryIndex < 1 || categoryIndex > inventory.size()) {
+                System.out.println("Invalid category index.");
+                return;
+            }
+            ItemList itemList = inventory.get(categoryIndex - 1);
+            if (itemIndex < 1 || itemIndex > itemList.getItems().size()) {
+                System.out.println("Invalid item index.");
+                return;
+            }
+            if (quantity <= 0) {
+                System.out.println("Quantity must be greater than zero.");
+                return;
+            }
+            getItem(categoryIndex, itemIndex).restock(quantity);
+            System.out.println();
+            System.out.println("Restocked " + quantity + " units of " + getItem(categoryIndex, itemIndex).getName() + ".");
+        } else {
+            System.out.println("Invalid input format. Please use 'category, itemName'.");
+        }
     }
 
     public void shopFood(Scanner scanner) {
@@ -173,6 +225,18 @@ public class Store {
             scanner.close();
         } catch (FileNotFoundException e) {
             System.out.println("Inventory file not found: " + INVENTORY_FILE);
+        }
+    }
+
+    public void viewInventory() {
+        System.out.println("Current Inventory:");
+        for (ItemList itemList : inventory) {
+            System.out.println("Category: " + itemList.getName());
+            for (Item item : itemList.getItems()) {
+                // Use prinf to format the output for better readability
+                System.out.printf("  - %s: Price: $%.2f, Quantity: %d%n", item.getName(), item.getSellPrice(), item.getQuantity());
+                // System.out.println("  - " + item.getName() + ": Price: $" + item.getSellPrice() + ", Quantity: " + item.getQuantity());
+            }
         }
     }
 }
